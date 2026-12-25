@@ -1,5 +1,7 @@
 ﻿# caldera-amp-addons
 
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
+
 Unofficial addons for Caldera Amp. Not affiliated with, or endorsed by, Caldera Music or Plex.
 
 ## Features
@@ -57,3 +59,7 @@ overlay the art/text. The executable itself is not modified on disk.
 ## Third party
 
 - MinHook v1.3.3 - BSD license, see `third_party\minhook\LICENSE.txt`.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
