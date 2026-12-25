@@ -1,0 +1,13 @@
+﻿*.exe
+*.dll
+*.obj
+*.pdb
+*.lib
+*.log
+*.bak
+build/
+
+*.cfg
+
+
+SCOPE.md

@@ -1,0 +1,59 @@
+﻿# caldera-amp-addons
+
+Unofficial addons for Caldera Amp. Not affiliated with, or endorsed by, Caldera Music or Plex.
+
+## Features
+
+- Move the now-playing art and text anywhere on screen.
+- The seek bar and timers stay where they are.
+- Right-hand positions mirror the art/text layout.
+
+## Hotkeys
+
+- **Ctrl+Alt+M** - cycles the art/text position: original, then 9 positions.
+- **Ctrl+Alt+S** - cycles art/text size: 100% / 80% / 60% / 40%.
+
+Settings are saved in `%LOCALAPPDATA%\caldera-addons\overlay.cfg`.
+
+## Install
+
+1. Download the release zip.
+2. Open an **admin PowerShell** in the extracted folder and run:
+
+   ```powershell
+   .\install.ps1 -ExecutionPolicy Bypass
+   ```
+
+## Uninstall
+
+Run `uninstall.ps1` from an admin PowerShell.
+
+## Supported build
+
+Only the supported `caldera-amp.exe` build works; on any other build the addon stays inactive.
+The expected SHA256 is defined in `src\core\known_hash.h`.
+
+## Build from source
+
+Requires LLVM and Visual Studio Build Tools. Run:
+
+```powershell
+.\build.ps1
+```
+
+## How it works
+
+`version.dll` is a proxy DLL loaded by Caldera Amp. It hooks Direct3D 11 draw calls to
+overlay the art/text. The executable itself is not modified on disk.
+
+## Limitations
+
+- The compact view moves as one unit and is not mirrored.
+- Brief settle after launch or first size change.
+- Tested on one PC.
+- Antivirus software may flag proxy DLLs.
+- An app update may disable the addon.
+
+## Third party
+
+- MinHook v1.3.3 - BSD license, see `third_party\minhook\LICENSE.txt`.
