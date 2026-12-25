@@ -4,6 +4,9 @@
 
 Unofficial addons for Caldera Amp. Not affiliated with, or endorsed by, Caldera Music or Plex.
 
+<!-- Screenshot: drop docs/screenshots/overlay-demo.gif then uncomment the next line -->
+<!-- ![Screenshot](docs/screenshots/overlay-demo.gif) -->
+
 ## Features
 
 - Move the now-playing art and text anywhere on screen.
