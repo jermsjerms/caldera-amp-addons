@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $out = Join-Path $root 'build\caldera-amp-addons-v1.0.0.zip'
 New-Item -ItemType Directory -Force -Path (Join-Path $root 'build') | Out-Null
@@ -8,6 +8,7 @@ $items = @(
     @{ src = 'install.ps1';                          dst = 'install.ps1' },
     @{ src = 'uninstall.ps1';                        dst = 'uninstall.ps1' },
     @{ src = 'README.md';                            dst = 'README.md' },
+    @{ src = 'LICENSE';                              dst = 'LICENSE.txt' },
     @{ src = 'third_party\minhook\LICENSE.txt';      dst = 'MinHook-LICENSE.txt' }
 )
 

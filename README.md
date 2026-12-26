@@ -1,4 +1,4 @@
-﻿# caldera-amp-addons
+# caldera-amp-addons
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
 
@@ -22,16 +22,21 @@ Settings are saved in `%LOCALAPPDATA%\caldera-addons\overlay.cfg`.
 
 ## Install
 
-1. Download the release zip.
-2. Open an **admin PowerShell** in the extracted folder and run:
+1. Download the release zip and extract it.
+2. Close Caldera Amp.
+3. Open an **admin PowerShell** in the extracted folder and run:
 
    ```powershell
-   .\install.ps1 -ExecutionPolicy Bypass
+   powershell -ExecutionPolicy Bypass -File .\install.ps1
    ```
 
 ## Uninstall
 
-Run `uninstall.ps1` from an admin PowerShell.
+Close Caldera Amp, then run this from an admin PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\uninstall.ps1
+```
 
 ## Supported build
 
@@ -49,7 +54,7 @@ Requires LLVM and Visual Studio Build Tools. Run:
 ## How it works
 
 `version.dll` is a proxy DLL loaded by Caldera Amp. It hooks Direct3D 11 draw calls to
-overlay the art/text. The executable itself is not modified on disk.
+move and resize the now-playing art/text. The executable itself is not modified on disk.
 
 ## Limitations
 
