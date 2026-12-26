@@ -1,4 +1,4 @@
-# caldera-amp-addons
+﻿# caldera-amp-addons
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
 
@@ -40,8 +40,7 @@ powershell -ExecutionPolicy Bypass -File .\uninstall.ps1
 
 ## Supported build
 
-Only the supported `caldera-amp.exe` build works; on any other build the addon stays inactive.
-The expected SHA256 is defined in `src\core\known_hash.h`.
+Works with Caldera Amp 1.2.0 (`caldera-amp.exe` SHA256 343e2277f9612523fbfff9749a282496c06763a0e05db59ae2d6ffc703733724). On any other build the add-on stays inactive.
 
 ## Build from source
 
@@ -63,6 +62,7 @@ move and resize the now-playing art/text. The executable itself is not modified 
 - Tested on one PC.
 - Antivirus software may flag proxy DLLs.
 - An app update may disable the addon.
+- The compact chip view is toggled by Caldera itself; return with the O key or right-click > Display > Now Playing.
 
 ## Third party
 
@@ -70,4 +70,4 @@ move and resize the now-playing art/text. The executable itself is not modified 
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT â€” see [LICENSE](LICENSE).
