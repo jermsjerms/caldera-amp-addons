@@ -9,15 +9,27 @@ on:
 permissions:
   contents: read
 
+env:
+  # The runner's own clang is too old for its MSVC headers. This matches the version used for releases.
+  LLVM_VERSION: 23.1.7
+
 jobs:
   build:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
 
-      - name: Show compiler version
+      - name: Install LLVM
         shell: pwsh
-        run: '& "C:\Program Files\LLVM\bin\clang++.exe" --version'
+        run: |
+          $installer = "$env:RUNNER_TEMP\llvm.exe"
+          $url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-$env:LLVM_VERSION/LLVM-$env:LLVM_VERSION-win64.exe"
+          Invoke-WebRequest -Uri $url -OutFile $installer
+          $p = Start-Process $installer -ArgumentList '/S' -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "LLVM installer failed ($($p.ExitCode))" }
+          $version = & "C:\Program Files\LLVM\bin\clang++.exe" --version
+          $version
+          if ($version[0] -notmatch [regex]::Escape($env:LLVM_VERSION)) { throw "wrong clang version" }
 
       - name: Build
         shell: pwsh
