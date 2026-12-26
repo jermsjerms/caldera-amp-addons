@@ -1,10 +1,11 @@
-﻿*.exe
+*.exe
 *.dll
 *.obj
 *.pdb
 *.lib
 *.log
 *.bak
+claude-handoff.txt
 build/
 
 *.cfg
