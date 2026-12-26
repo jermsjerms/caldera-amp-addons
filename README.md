@@ -1,4 +1,4 @@
-﻿# caldera-amp-addons
+# caldera-amp-addons
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
 
@@ -49,6 +49,25 @@ Requires LLVM and Visual Studio Build Tools. Run:
 ```powershell
 .\build.ps1
 ```
+
+## Cutting a release
+
+The version lives in the `VERSION` file and drives everything: the zip filename
+and the GitHub release tag.
+
+1. Update `VERSION` (and `CHANGELOG.md`) with the new features, commit, and push to `main`.
+   CI builds it and a green run means the code compiles and packages cleanly.
+2. Tag the commit you want to ship and push the tag:
+
+   ```powershell
+   git tag v<version>
+   git push origin v<version>
+   ```
+
+3. GitHub Actions rebuilds that exact commit and attaches
+   `caldera-amp-addons-v<version>.zip` to a new release. The release step fails
+   if the tag does not match `VERSION`, so a mistyped tag can never ship.
+   Re-pushing an existing tag replaces its zip.
 
 ## How it works
 
