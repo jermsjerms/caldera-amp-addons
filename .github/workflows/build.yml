@@ -22,10 +22,14 @@ jobs:
       - name: Install LLVM
         shell: pwsh
         run: |
-          $installer = "$env:RUNNER_TEMP\llvm.exe"
-          $url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-$env:LLVM_VERSION/LLVM-$env:LLVM_VERSION-win64.exe"
-          Invoke-WebRequest -Uri $url -OutFile $installer
-          $p = Start-Process $installer -ArgumentList '/S' -Wait -PassThru
+          $ErrorActionPreference = 'Stop'
+          $msi = "$env:RUNNER_TEMP\llvm.msi"
+          $url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-$env:LLVM_VERSION/LLVM-$env:LLVM_VERSION-win64.msi"
+          Invoke-WebRequest -Uri $url -OutFile $msi
+          # The runner ships LLVM 20.1.8 in the same install folder; remove it first.
+          $old = Get-Package -Name 'LLVM' -ErrorAction SilentlyContinue | Where-Object { $_.Version -ne $env:LLVM_VERSION }
+          foreach ($p in $old) { $p | Uninstall-Package -Force }
+          $p = Start-Process msiexec.exe -ArgumentList '/i', "$msi", '/qn', '/norestart' -Wait -PassThru
           if ($p.ExitCode -ne 0) { throw "LLVM installer failed ($($p.ExitCode))" }
           $version = & "C:\Program Files\LLVM\bin\clang++.exe" --version
           $version
