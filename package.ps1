@@ -1,6 +1,8 @@
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
-$out = Join-Path $root 'build\caldera-amp-addons-v1.0.0.zip'
+# Single source of truth for the version; CI bumps it and names the zip from it.
+$ver = (Get-Content (Join-Path $root 'VERSION')).Trim()
+$out = Join-Path $root "build\caldera-amp-addons-v$ver.zip"
 New-Item -ItemType Directory -Force -Path (Join-Path $root 'build') | Out-Null
 
 $items = @(
