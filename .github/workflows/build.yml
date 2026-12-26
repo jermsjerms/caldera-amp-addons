@@ -1,0 +1,39 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Show compiler version
+        shell: pwsh
+        run: '& "C:\Program Files\LLVM\bin\clang++.exe" --version'
+
+      - name: Build
+        shell: pwsh
+        run: .\build.ps1
+
+      - name: Package
+        shell: pwsh
+        run: |
+          .\package.ps1
+          $zip = @(Get-ChildItem build\*.zip)
+          if ($zip.Count -ne 1) { throw "expected one zip, found $($zip.Count)" }
+          Expand-Archive -Path $zip[0].FullName -DestinationPath build\artifact
+
+      # The download from the run page is a zip of these files.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: caldera-amp-addons-${{ github.sha }}
+          path: build/artifact/
+          if-no-files-found: error
